@@ -204,7 +204,7 @@
       .a-pad { padding:48px 20px !important; }
       .a-head { padding:14px 20px !important; }
       .a-nav { display:none !important; }
-      .a-gal, .a-stats, .a-scen { grid-template-columns:minmax(0,1fr) !important; }
+      .a-gal, .a-stats, .a-scen, .a-bar-facts { grid-template-columns:minmax(0,1fr) !important; }
       .a-bar-pkg-head { display:none !important; }
       .a-bar-pkg-row { grid-template-columns:1fr !important; gap:4px !important; }
       .a-row { flex-direction:column !important; align-items:flex-start !important; gap:14px !important; }
@@ -324,17 +324,29 @@
       </div>
       <p style="font-size:17px;line-height:1.6;color:var(--muted);font-weight:300;max-width:44ch;margin:0">Выездной бар с профессиональными барменами и авторской коктейльной картой — дополняем кальянный кейтеринг или работаем отдельно.</p>
     </div>
-    <div class="a-dir" style="background:var(--panel);color:var(--ink);border-radius:6px;padding:44px 40px 48px 40px;display:flex;flex-direction:column;gap:20px;max-width:560px">
-      <div style="font-family:'Spectral',serif;font-size:28px;line-height:1.14;font-weight:400">Что входит</div>
-      <div style="display:flex;flex-direction:column;margin-top:6px">
-        <sc-for list="{{ barItems }}" as="it" hint-placeholder-count="5">
-          <div style="display:flex;align-items:baseline;gap:16px;padding:14px 0;border-top:1px solid var(--line)">
-            <span style="font-size:13px;color:var(--accent);flex:0 0 auto;font-variant-numeric:tabular-nums">{{ it.n }}</span>
-            <span style="font-size:17px;line-height:1.5">{{ it.t }}</span>
-          </div>
-        </sc-for>
+    <div class="a-split" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div class="a-dir" style="background:var(--panel);color:var(--ink);border-radius:6px;padding:44px 40px 48px 40px;display:flex;flex-direction:column;gap:20px">
+        <div style="font-family:'Spectral',serif;font-size:28px;line-height:1.14;font-weight:400">Что входит</div>
+        <div style="display:flex;flex-direction:column;margin-top:6px">
+          <sc-for list="{{ barItems }}" as="it" hint-placeholder-count="5">
+            <div style="display:flex;align-items:baseline;gap:16px;padding:14px 0;border-top:1px solid var(--line)">
+              <span style="font-size:13px;color:var(--accent);flex:0 0 auto;font-variant-numeric:tabular-nums">{{ it.n }}</span>
+              <span style="font-size:17px;line-height:1.5">{{ it.t }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <a href="#contact" style="margin-top:12px;display:inline-flex;align-items:center;min-height:52px;background:var(--ink);color:var(--bg);padding:0 32px;border-radius:999px;font-size:15px;font-weight:500;width:fit-content;transition:background .2s,color .2s" style-hover="background:var(--accent);color:var(--on-accent)">Оставить заявку</a>
       </div>
-      <a href="#contact" style="margin-top:12px;display:inline-flex;align-items:center;min-height:52px;background:var(--ink);color:var(--bg);padding:0 32px;border-radius:999px;font-size:15px;font-weight:500;width:fit-content;transition:background .2s,color .2s" style-hover="background:var(--accent);color:var(--on-accent)">Оставить заявку</a>
+      <div style="background:var(--ink);color:var(--bg);border-radius:6px;padding:44px 40px 48px 40px;display:flex;flex-direction:column;justify-content:center">
+        <div class="a-bar-facts" style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(255,255,255,0.18)">
+          <sc-for list="{{ barFacts }}" as="f" hint-placeholder-count="4">
+            <div style="padding:26px 24px 26px 0;display:flex;flex-direction:column;gap:6px">
+              <div style="font-family:'Spectral',serif;font-size:32px;line-height:1.1;font-weight:400">{{ f.value }}</div>
+              <div style="font-size:13px;line-height:1.4;color:var(--accent-soft)">{{ f.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
     </div>
 
     <div style="margin-top:56px">
@@ -865,7 +877,7 @@ class Component extends DCLogic {
     ];
 
     const scenarios = [
-      { title: 'Свадьба', desc: 'Отдельная зона, деликатная подача, работа до последнего гостя.' },
+      { title: 'Свадьба', desc: 'Зона в стороне от банкетного зала, оформление под стиль торжества, работаем до последнего гостя.' },
       { title: 'Корпоратив', desc: 'Договор, счёт, закрывающие документы, регламент по времени.' },
       { title: 'Бар и ресторан', desc: 'Постоянная смена мастеров и единый стандарт подачи.' },
       { title: 'Лофт', desc: 'Компактная расстановка и монтаж за 40 минут.' }
@@ -939,13 +951,19 @@ class Component extends DCLogic {
     }));
     const activeBarPkgData = barPackagesData.find(p => p.id === st.barModalId) || barPackagesData[0];
     const activeBarPkg = Object.assign({}, activeBarPkgData, { priceFormatted: fmt(activeBarPkgData.price) });
+    const barFacts = [
+      { value: fmt(barPackagesData[0].price) + '–' + fmt(barPackagesData[barPackagesData.length - 1].price) + ' ₽', label: 'три готовых пакета' },
+      { value: '100', label: 'коктейлей в пакете' },
+      { value: '1–2', label: 'бармена на площадке' },
+      { value: 'до 6 часов', label: 'работы на мероприятии' }
+    ];
 
     return {
       theme,
       themeLabel: isDark ? 'Тёмная' : 'Светлая',
       toggleTheme: () => this.setState({ theme: isDark ? 'light' : 'dark' }),
       stats, cateringItems, outsourceItems, barItems, scenarios, faq,
-      barPackages, activeBarPkg,
+      barPackages, activeBarPkg, barFacts,
       barModalDisplay: st.barModalOpen ? 'flex' : 'none',
       closeBarModal: () => this.setState({ barModalOpen: false }),
       hookahs: st.hookahs, hours: st.hours,
