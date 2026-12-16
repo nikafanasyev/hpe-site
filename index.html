@@ -239,13 +239,29 @@
 
   <section class="a-pad" style="padding:64px 60px 0 60px">
     <div style="font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:26px">Кальянный и барный кейтеринг, аутсорсинг в Москве и области</div>
-    <h1 style="font-family:'Spectral',serif;font-weight:400;font-size:clamp(40px,7vw,104px);line-height:1.03;letter-spacing:-0.015em;margin:0;max-width:18ch">Кальяны на ваше мероприятие — под ключ</h1>
+    <h1 style="font-family:'Spectral',serif;font-weight:400;font-size:clamp(40px,7vw,104px);line-height:1.03;letter-spacing:-0.015em;margin:0;max-width:18ch">Кальян и бар на ваше мероприятие — под ключ</h1>
     <div class="a-row" style="display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-top:40px;flex-wrap:wrap">
-      <p style="font-size:19px;line-height:1.6;color:var(--muted);max-width:52ch;margin:0;font-weight:300">Своё оборудование, табак и мастера. Работаем на частных праздниках, корпоративах, а также в барах и ресторанах Москвы и области.</p>
+      <p style="font-size:19px;line-height:1.6;color:var(--muted);max-width:52ch;margin:0;font-weight:300">Своё оборудование, табак, коктейли и мастера. Работаем на частных праздниках, корпоративах, а также в барах и ресторанах Москвы и области.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a href="#calc" style="display:inline-flex;align-items:center;min-height:52px;background:var(--ink);color:var(--bg);padding:0 32px;border-radius:999px;font-size:15px;font-weight:500;transition:background .2s,color .2s" style-hover="background:var(--accent);color:var(--on-accent)">Рассчитать мероприятие</a>
         <a href="#works" style="display:inline-flex;align-items:center;min-height:52px;border:1px solid var(--line);color:var(--ink);padding:0 32px;border-radius:999px;font-size:15px;transition:background .2s,color .2s" style-hover="background:var(--ink);color:var(--bg)">Смотреть работы</a>
       </div>
+    </div>
+    <div class="a-split" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px">
+      <a href="#directions" onClick="{{ pickHookah }}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--line);border-radius:10px;padding:22px 26px;color:var(--ink);transition:border-color .2s,background .2s" style-hover="border-color:var(--accent);background:var(--panel)">
+        <span>
+          <span style="display:block;font-family:'Spectral',serif;font-size:21px;line-height:1.2">Кальянный кейтеринг</span>
+          <span style="display:block;font-size:14px;color:var(--muted);margin-top:4px;font-weight:300">Выезд и аутсорсинг мастеров</span>
+        </span>
+        <span aria-hidden="true" style="font-size:22px;color:var(--accent);flex:0 0 auto">→</span>
+      </a>
+      <a href="#bar" onClick="{{ pickBar }}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--line);border-radius:10px;padding:22px 26px;color:var(--ink);transition:border-color .2s,background .2s" style-hover="border-color:var(--accent);background:var(--panel)">
+        <span>
+          <span style="display:block;font-family:'Spectral',serif;font-size:21px;line-height:1.2">Барный кейтеринг</span>
+          <span style="display:block;font-size:14px;color:var(--muted);margin-top:4px;font-weight:300">Бар, бармены и коктейльная карта</span>
+        </span>
+        <span aria-hidden="true" style="font-size:22px;color:var(--accent);flex:0 0 auto">→</span>
+      </a>
     </div>
     <div style="margin-top:64px;position:relative;height:60vh;min-height:400px;border-radius:6px;overflow:hidden;background:var(--panel)">
       {{ heroVideoEl }}
@@ -504,6 +520,17 @@
       </div>
       <form onSubmit="{{ onInlineSubmit }}" style="display:{{ inlineFormDisplay }};flex-direction:column;gap:16px">
         <div>
+          <label style="display:block;font-size:14px;color:var(--muted);margin-bottom:8px">Какое направление интересует</label>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <sc-for list="{{ directions }}" as="d" hint-placeholder-count="3">
+              <label style="display:flex;align-items:center;gap:8px;min-height:36px;border:1px solid var(--line);border-radius:999px;padding:0 14px;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .2s" style-hover="border-color:var(--accent)">
+                <input type="radio" name="direction" value="{{ d.label }}" checked="{{ d.checked }}" onChange="{{ d.onClick }}" style="width:18px;height:18px;margin:0;accent-color:var(--accent);cursor:pointer"/>
+                <span>{{ d.label }}</span>
+              </label>
+            </sc-for>
+          </div>
+        </div>
+        <div>
           <label style="display:block;font-size:14px;color:var(--muted);margin-bottom:6px">Как к вам обращаться</label>
           <input type="text" value="{{ name }}" onChange="{{ onName }}" placeholder="Имя" required="{{ true }}" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:16px;color:var(--ink);outline:none;box-sizing:border-box"/>
         </div>
@@ -691,7 +718,7 @@ class Component extends DCLogic {
     openFaqs: { 0: true },
     quote: 0,
     name: '', phone: '', inlineDone: false,
-    reqDate: '', reqCity: '', reqPhone: '', reqGuests: '', reqDetails: '', channel: 'WhatsApp', consent: false,
+    reqDate: '', reqCity: '', reqPhone: '', reqGuests: '', reqDetails: '', channel: 'WhatsApp', direction: 'Кальянный кейтеринг', consent: false,
     modalOpen: false, modalKind: 'calc', modalName: '', modalPhone: '', modalDone: false,
     barModalOpen: false, barModalId: 'classic',
     videoUrls: {}
@@ -959,9 +986,17 @@ class Component extends DCLogic {
         checked: st.channel === label,
         onClick: () => this.setState({ channel: label })
       })),
+      directions: ['Кальянный кейтеринг', 'Барный кейтеринг', 'Оба направления'].map(label => ({
+        label,
+        checked: st.direction === label,
+        onClick: () => this.setState({ direction: label })
+      })),
+      pickHookah: () => this.setState({ direction: 'Кальянный кейтеринг' }),
+      pickBar: () => this.setState({ direction: 'Барный кейтеринг' }),
       onInlineSubmit: e => {
         e.preventDefault();
         const details = [
+          'Направление: ' + st.direction,
           st.reqDate ? 'Дата: ' + st.reqDate : null,
           st.reqCity ? 'Город: ' + st.reqCity : null,
           st.reqGuests ? 'Гостей: ' + st.reqGuests : null,
