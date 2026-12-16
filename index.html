@@ -207,6 +207,8 @@
       .a-gal, .a-stats, .a-scen { grid-template-columns:minmax(0,1fr) !important; }
       .a-bar-gal { grid-template-columns:minmax(0,1fr) !important; }
       .a-bar-gal > div { grid-column:1/-1 !important; }
+      .a-bar-pkg-head { display:none !important; }
+      .a-bar-pkg-row { grid-template-columns:1fr !important; gap:4px !important; }
       .a-row { flex-direction:column !important; align-items:flex-start !important; gap:14px !important; }
       .a-foot { flex-direction:column !important; gap:14px !important; }
       .a-foot-grid { grid-template-columns:minmax(0,1fr) !important; gap:40px !important; }
@@ -221,6 +223,7 @@
     <div aria-label="HPE" role="img" style="height:46px;width:22px;flex:0 0 auto;background:var(--ink);-webkit-mask:url(assets/logo.svg) center/contain no-repeat;mask:url(assets/logo.svg) center/contain no-repeat"></div>
     <nav class="a-nav" style="display:flex;gap:34px;align-items:center">
       <a href="#directions" style="color:var(--ink);font-size:14px;letter-spacing:0.06em">Направления</a>
+      <a href="#outsourcing" style="color:var(--ink);font-size:14px;letter-spacing:0.06em">Аутсорсинг</a>
       <a href="#bar" style="color:var(--ink);font-size:14px;letter-spacing:0.06em">Бар</a>
       <a href="#works" style="color:var(--ink);font-size:14px;letter-spacing:0.06em">Работы</a>
       <a href="#calc" style="color:var(--ink);font-size:14px;letter-spacing:0.06em">Расчёт</a>
@@ -237,7 +240,7 @@
   </header>
 
   <section class="a-pad" style="padding:64px 60px 0 60px">
-    <div style="font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:26px">Кальянный кейтеринг и аутсорсинг в Москве и области</div>
+    <div style="font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:26px">Кальянный и барный кейтеринг, аутсорсинг в Москве и области</div>
     <h1 style="font-family:'Spectral',serif;font-weight:400;font-size:clamp(40px,7vw,104px);line-height:1.03;letter-spacing:-0.015em;margin:0;max-width:18ch">Кальяны на ваше мероприятие — под ключ</h1>
     <div class="a-row" style="display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-top:40px;flex-wrap:wrap">
       <p style="font-size:19px;line-height:1.6;color:var(--muted);max-width:52ch;margin:0;font-weight:300">Своё оборудование, табак и мастера. Работаем на частных праздниках, корпоративах, а также в барах и ресторанах Москвы и области.</p>
@@ -283,7 +286,7 @@
           </sc-for>
         </div>
       </div>
-      <div class="a-dir" style="background:var(--panel);color:var(--ink);border-radius:6px;padding:44px 40px 48px 40px;display:flex;flex-direction:column;gap:20px">
+      <div id="outsourcing" class="a-dir" style="background:var(--panel);color:var(--ink);border-radius:6px;padding:44px 40px 48px 40px;display:flex;flex-direction:column;gap:20px">
         <div style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent)">Аутсорсинг</div>
         <div style="font-family:'Spectral',serif;font-size:36px;line-height:1.14;font-weight:400">Кальянная в заведении</div>
         <p style="font-size:17px;line-height:1.65;margin:0;font-weight:300;color:var(--muted);max-width:44ch">Берём направление целиком: персонал, закупка, работа над сервисом, отчётность.</p>
@@ -332,12 +335,31 @@
         </div>
       </div>
     </div>
+
+    <div style="margin-top:56px">
+      <div style="font-family:'Spectral',serif;font-size:28px;line-height:1.14;font-weight:400;margin-bottom:24px">Пакеты</div>
+      <div class="a-bar-pkg-head" style="display:grid;grid-template-columns:1.2fr 0.6fr 1fr 1.6fr;gap:16px;padding:0 0 14px 0;border-bottom:1px solid var(--line)">
+        <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint)">Пакет</span>
+        <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint)">Коктейлей</span>
+        <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint)">Цена</span>
+        <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint)">Формат</span>
+      </div>
+      <sc-for list="{{ barPackages }}" as="p" hint-placeholder-count="3">
+        <button onClick="{{ p.onClick }}" class="a-bar-pkg-row" style="display:grid;grid-template-columns:1.2fr 0.6fr 1fr 1.6fr;gap:16px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:22px 0;font-family:'DM Sans',sans-serif;cursor:pointer;align-items:center" style-hover="background:var(--panel)">
+          <span style="font-family:'Spectral',serif;font-size:22px;color:var(--ink)">{{ p.name }}</span>
+          <span style="font-size:16px;color:var(--muted);font-variant-numeric:tabular-nums">{{ p.servings }}</span>
+          <span style="font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums">{{ p.priceFormatted }} ₽</span>
+          <span style="font-size:15px;color:var(--muted);font-weight:300">{{ p.blurb }}</span>
+        </button>
+      </sc-for>
+      <p style="font-size:14px;line-height:1.6;color:var(--faint);font-weight:300;margin:18px 0 0 0">Нажмите на пакет, чтобы увидеть полный состав. Ингредиенты и алкоголь — у официальных поставщиков по лицензии. Безалкогольные коктейли сверх пакета — 600 ₽/бокал.</p>
+    </div>
   </section>
 
   <section class="a-pad" style="padding:0 60px 72px 60px">
     <div class="a-row" style="display:flex;align-items:baseline;justify-content:space-between;gap:40px;margin-bottom:44px">
       <h2 style="font-family:'Spectral',serif;font-weight:400;font-size:clamp(30px,3.6vw,48px);line-height:1.12;margin:0;max-width:22ch">Для каких мероприятий нас зовут</h2>
-      <p style="font-size:17px;line-height:1.6;color:var(--muted);font-weight:300;max-width:44ch;margin:0">Индивидуальное кальянное меню, количество мастеров и премиальное оборудование — под каждый повод.</p>
+      <p style="font-size:17px;line-height:1.6;color:var(--muted);font-weight:300;max-width:44ch;margin:0">Индивидуальное меню — кальянное или барное, нужное число специалистов и премиальное оборудование — под каждый повод.</p>
     </div>
     <div class="a-scen" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)">
       <sc-for list="{{ scenarios }}" as="sc" hint-placeholder-count="4">
@@ -565,11 +587,29 @@
     </div>
   </div>
 
+  <div style="position:fixed;inset:0;z-index:100;display:{{ barModalDisplay }};align-items:center;justify-content:center;padding:24px;background:rgba(7,22,21,0.62)" onClick="{{ closeBarModal }}">
+    <div onClick="{{ stop }}" style="background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:44px;max-width:480px;width:100%;max-height:84vh;overflow-y:auto;position:relative;box-sizing:border-box">
+      <button onClick="{{ closeBarModal }}" aria-label="Закрыть" style="position:absolute;top:12px;right:12px;width:44px;height:44px;background:none;border:none;color:var(--faint);font-size:24px;line-height:1;cursor:pointer;transition:color .2s" style-hover="color:var(--accent)">×</button>
+      <div style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Пакет {{ activeBarPkg.name }}</div>
+      <div style="font-family:'Spectral',serif;font-size:32px;line-height:1.2;margin-bottom:6px">{{ activeBarPkg.servings }} коктейлей</div>
+      <div style="font-size:16px;line-height:1.55;color:var(--muted);font-weight:300;margin-bottom:24px">{{ activeBarPkg.blurb }}</div>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ activeBarPkg.detailList }}" as="d" hint-placeholder-count="8">
+          <div style="padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5">{{ d }}</div>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)">
+        <span style="font-family:'Spectral',serif;font-size:30px">{{ activeBarPkg.priceFormatted }} ₽</span>
+        <a href="#contact" onClick="{{ closeBarModal }}" style="display:inline-flex;align-items:center;min-height:48px;background:var(--ink);color:var(--bg);padding:0 26px;border-radius:999px;font-size:14px;font-weight:500;transition:background .2s,color .2s" style-hover="background:var(--accent);color:var(--on-accent)">Оставить заявку</a>
+      </div>
+    </div>
+  </div>
+
   <footer class="a-pad" style="padding:80px 60px 40px 60px;border-top:1px solid var(--line)">
     <div class="a-foot-grid" style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px">
       <div>
         <div aria-label="HPE" role="img" style="height:52px;width:25px;background:var(--ink);-webkit-mask:url(assets/logo.svg) center/contain no-repeat;mask:url(assets/logo.svg) center/contain no-repeat"></div>
-        <p style="font-size:16px;line-height:1.65;color:var(--muted);font-weight:300;margin:22px 0 24px 0;max-width:36ch">Кальянный кейтеринг и аутсорсинг. Выезд на мероприятия и работа в заведениях.</p>
+        <p style="font-size:16px;line-height:1.65;color:var(--muted);font-weight:300;margin:22px 0 24px 0;max-width:36ch">Кальянный и барный кейтеринг, аутсорсинг. Выезд на мероприятия и работа в заведениях.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
             <a href="{{ s.href }}" style="display:inline-flex;align-items:center;min-height:34px;border:1px solid var(--line);border-radius:999px;padding:0 14px;font-size:14px;color:var(--ink);transition:border-color .2s,color .2s" style-hover="border-color:var(--accent);color:var(--accent)">{{ s.label }}</a>
@@ -605,7 +645,7 @@
       </div>
     </div>
     <div class="a-foot" style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-top:64px;padding-top:26px;border-top:1px solid var(--line)">
-      <span style="font-size:14px;color:var(--faint)">© 2026 HPE · Кальянный кейтеринг и аутсорсинг</span>
+      <span style="font-size:14px;color:var(--faint)">© 2026 HPE · Кальянный, барный кейтеринг и аутсорсинг</span>
       <span style="font-size:14px;color:var(--faint)">Кальянная продукция предназначена для лиц старше 18 лет</span>
     </div>
   </footer>
@@ -664,6 +704,7 @@ class Component extends DCLogic {
     name: '', phone: '', inlineDone: false,
     reqDate: '', reqCity: '', reqPhone: '', reqGuests: '', reqDetails: '', channel: 'WhatsApp', consent: false,
     modalOpen: false, modalKind: 'calc', modalName: '', modalPhone: '', modalDone: false,
+    barModalOpen: false, barModalId: 'classic',
     videoUrls: {}
   };
 
@@ -754,12 +795,61 @@ class Component extends DCLogic {
       { n: '01', t: 'Авторская коктейльная карта' },
       { n: '02', t: 'Выездная барная стойка и оборудование' },
       { n: '03', t: 'Профессиональные бармены' },
-      { n: '04', t: 'Безалкогольные миксы и лимонады' },
-      { n: '05', t: 'Посуда, лёд и гарнир — всё включено' }
+      { n: '04', t: 'Безалкогольные напитки и лимонады' },
+      { n: '05', t: 'Посуда, лёд и алкоголь — всё включено' }
+    ];
+
+    const barPackagesData = [
+      {
+        id: 'classic', name: 'Classic', servings: '100', price: 59000,
+        blurb: 'Выбор из более 50 классических коктейлей',
+        detailList: [
+          'Подборка коктейлей — меню Classic',
+          '1 бармен (до 5 часов)',
+          '3 вида коктейлей',
+          'Посуда (пластик)',
+          'Лёд + ice-бак',
+          'Оборудование и барная стойка',
+          'Доставка в пределах МКАД'
+        ]
+      },
+      {
+        id: 'optimal', name: 'Optimal', servings: '100', price: 69000,
+        blurb: 'Новая интерпретация классики и авторские наработки',
+        detailList: [
+          'Подборка коктейлей — меню Classic + авторское',
+          '1 бармен (до 6 часов)',
+          '3–4 вида коктейлей',
+          'Посуда (стекло / пластик)',
+          'Элементы сервировки',
+          'Лёд + ice-бак',
+          'Оборудование и барная стойка',
+          'Украшение для подачи',
+          'Доставка в пределах МКАД',
+          'Дизайн меню — бонус'
+        ]
+      },
+      {
+        id: 'exclusive', name: 'Exclusive', servings: '100', price: 79000,
+        blurb: 'Разработка концептуальной коктейльной карты',
+        detailList: [
+          'Разработка концептуальной коктейльной карты',
+          '1–2 бармена (до 6 часов)',
+          '4–5 видов коктейлей',
+          'Премиальная посуда',
+          'Элементы шоу-подачи',
+          'Лёд + ice-бак',
+          'Премиальное оборудование',
+          'Брендированная барная стойка',
+          'Украшение для подачи',
+          'Доставка в пределах МКАД',
+          'Дизайн меню — включено'
+        ]
+      }
     ];
 
     const scenarios = [
-      { title: 'Свадьба', desc: 'Зона вне зала, мягкие вкусы, работа до последнего гостя.' },
+      { title: 'Свадьба', desc: 'Отдельная зона, деликатная подача, работа до последнего гостя.' },
       { title: 'Корпоратив', desc: 'Договор, счёт, закрывающие документы, регламент по времени.' },
       { title: 'Бар и ресторан', desc: 'Постоянная смена мастеров и единый стандарт подачи.' },
       { title: 'Лофт', desc: 'Компактная расстановка и монтаж за 40 минут.' }
@@ -777,6 +867,7 @@ class Component extends DCLogic {
       { q: 'Работаете с юрлицами?', a: 'Да: договор, безналичный расчёт, счёт и закрывающие документы. Агентствам — партнёрские условия.' },
       { q: 'Что входит в стоимость?', a: 'Оборудование, табак и расходники, работа мастеров всё время, монтаж и уборка зоны.' },
       { q: 'Сколько нужно кальянов?', a: 'Ориентир — один на 4–6 гостей. При плотной посадке считаем с запасом.' },
+      { q: 'Сколько коктейлей нужно на 50, 100 и 200 гостей?', a: 'Точный объём зависит от длительности вечера, формата и того, что ещё пьют гости. Ориентир нашего опыта — на вечер длиной 4–6 часов закладываем около 2,5–3 коктейлей на гостя; на дневном событии или если рядом есть другой бар расход меньше, а для короткой встречи на 1–1,5 часа достаточно 1–2 коктейлей на человека. Вместе с объёмом считаем и лёд — например, на сотню коктейлей уходит пара десятков килограммов, летом больше. Точную раскладку делаем под ваш тайминг и число гостей, а на самом мероприятии всегда держим запас +20%, так что если вечер пойдёт активнее — коктейли не закончатся.' },
       { q: 'Можно курить в помещении?', a: 'Подбираем формат под площадку: веранда, зона с вентиляцией или улица. Согласуем заранее.' },
       { q: 'Как устроен аутсорсинг?', a: 'Заводим кальянное направление как отдельный сервис: персонал, закупка, стандарты, отчётность. Заведение получает долю выручки.' }
     ];
@@ -825,11 +916,22 @@ class Component extends DCLogic {
     const heroUrl = st.videoUrls['a-hero'] || './video/hookah-gorizont.mp4';
     const isPhoto = st.worksTab === 'photo';
 
+    const barPackages = barPackagesData.map(p => ({
+      id: p.id, name: p.name, servings: p.servings, blurb: p.blurb,
+      priceFormatted: fmt(p.price),
+      onClick: () => this.setState({ barModalOpen: true, barModalId: p.id })
+    }));
+    const activeBarPkgData = barPackagesData.find(p => p.id === st.barModalId) || barPackagesData[0];
+    const activeBarPkg = Object.assign({}, activeBarPkgData, { priceFormatted: fmt(activeBarPkgData.price) });
+
     return {
       theme,
       themeLabel: isDark ? 'Тёмная' : 'Светлая',
       toggleTheme: () => this.setState({ theme: isDark ? 'light' : 'dark' }),
       stats, cateringItems, outsourceItems, barItems, scenarios, faq,
+      barPackages, activeBarPkg,
+      barModalDisplay: st.barModalOpen ? 'flex' : 'none',
+      closeBarModal: () => this.setState({ barModalOpen: false }),
       hookahs: st.hookahs, hours: st.hours,
       onHookahs: e => this.setState({ hookahs: Number(e.target.value) }),
       onHours: e => this.setState({ hours: Number(e.target.value) }),
