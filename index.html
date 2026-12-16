@@ -974,13 +974,13 @@ class Component extends DCLogic {
     const noCta = { ctaDisplay: 'none', ctaText: '', ctaHref: '#', ctaOnClick: () => {} };
     const barFacts = [
       {
-        value: 'от ' + fmt(barPackagesData[0].price) + ' ₽', label: 'бюджет мероприятия',
+        value: 'от ' + fmt(barPackagesData[0].price) + ' ₽', label: 'Бюджет мероприятия',
         ctaDisplay: 'flex', ctaText: 'Нужно дешевле? Оставить заявку', ctaHref: '#contact',
         ctaOnClick: () => this.setState({ direction: 'Барный кейтеринг' })
       },
-      Object.assign({ value: 'от 100', label: 'коктейлей' }, noCta),
-      Object.assign({ value: '1–5', label: 'барменов на площадке' }, noCta),
-      Object.assign({ value: 'от 2 часов', label: 'работы на мероприятии' }, noCta)
+      Object.assign({ value: 'от 100', label: 'Коктейлей' }, noCta),
+      Object.assign({ value: '1–5', label: 'Барменов на площадке' }, noCta),
+      Object.assign({ value: 'от 2 часов', label: 'Работы на мероприятии' }, noCta)
     ];
 
     return {
