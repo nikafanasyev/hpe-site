@@ -338,21 +338,23 @@
 
     <div style="margin-top:56px">
       <div style="font-family:'Spectral',serif;font-size:28px;line-height:1.14;font-weight:400;margin-bottom:24px">Пакеты</div>
-      <div class="a-bar-pkg-head" style="display:grid;grid-template-columns:1.2fr 0.6fr 1fr 1.6fr;gap:16px;padding:0 0 14px 0;border-bottom:1px solid var(--line)">
+      <div class="a-bar-pkg-head" style="display:grid;grid-template-columns:1.2fr 0.6fr 1fr 1.4fr 0.7fr;gap:16px;padding:0 0 14px 0;border-bottom:1px solid var(--line)">
         <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint)">Пакет</span>
         <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint)">Коктейлей</span>
         <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint)">Цена</span>
         <span style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint)">Формат</span>
+        <span></span>
       </div>
       <sc-for list="{{ barPackages }}" as="p" hint-placeholder-count="3">
-        <button onClick="{{ p.onClick }}" class="a-bar-pkg-row" style="display:grid;grid-template-columns:1.2fr 0.6fr 1fr 1.6fr;gap:16px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:22px 0;font-family:'DM Sans',sans-serif;cursor:pointer;align-items:center" style-hover="background:var(--panel)">
+        <div class="a-bar-pkg-row" style="display:grid;grid-template-columns:1.2fr 0.6fr 1fr 1.4fr 0.7fr;gap:16px;width:100%;border-bottom:1px solid var(--line);padding:22px 0;align-items:center">
           <span style="font-family:'Spectral',serif;font-size:22px;color:var(--ink)">{{ p.name }}</span>
           <span style="font-size:16px;color:var(--muted);font-variant-numeric:tabular-nums">{{ p.servings }}</span>
           <span style="font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums">{{ p.priceFormatted }} ₽</span>
           <span style="font-size:15px;color:var(--muted);font-weight:300">{{ p.blurb }}</span>
-        </button>
+          <button onClick="{{ p.onClick }}" style="min-height:40px;background:none;border:1px solid var(--line);border-radius:999px;padding:0 20px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s;width:fit-content" style-hover="background:var(--accent);color:var(--on-accent);border-color:var(--accent)">Показать</button>
+        </div>
       </sc-for>
-      <p style="font-size:14px;line-height:1.6;color:var(--faint);font-weight:300;margin:18px 0 0 0">Нажмите на пакет, чтобы увидеть полный состав. Ингредиенты и алкоголь — у официальных поставщиков по лицензии. Безалкогольные коктейли сверх пакета — 600 ₽/бокал.</p>
+      <p style="font-size:14px;line-height:1.6;color:var(--faint);font-weight:300;margin:18px 0 0 0">Нажмите «Показать», чтобы увидеть полный состав пакета. Безалкогольные коктейли сверх пакета — 600 ₽/бокал.</p>
     </div>
   </section>
 
