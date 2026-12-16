@@ -343,6 +343,7 @@
             <div style="padding:26px 24px 26px 0;display:flex;flex-direction:column;gap:6px">
               <div style="font-family:'Spectral',serif;font-size:32px;line-height:1.1;font-weight:400">{{ f.value }}</div>
               <div style="font-size:13px;line-height:1.4;color:var(--accent-soft)">{{ f.label }}</div>
+              <a href="{{ f.ctaHref }}" onClick="{{ f.ctaOnClick }}" style="display:{{ f.ctaDisplay }};margin-top:6px;font-size:13px;line-height:1.4;color:var(--bg);text-decoration:underline;text-underline-offset:3px;width:fit-content" style-hover="color:var(--accent-soft)">{{ f.ctaText }}</a>
             </div>
           </sc-for>
         </div>
@@ -969,11 +970,16 @@ class Component extends DCLogic {
       oldPriceFormatted: fmt(activeBarPkgData.originalPrice),
       discountPct: Math.round((1 - activeBarPkgData.price / activeBarPkgData.originalPrice) * 100)
     });
+    const noCta = { ctaDisplay: 'none', ctaText: '', ctaHref: '#', ctaOnClick: () => {} };
     const barFacts = [
-      { value: fmt(barPackagesData[0].price) + '–' + fmt(barPackagesData[barPackagesData.length - 1].price) + ' ₽', label: 'три готовых пакета' },
-      { value: '100', label: 'коктейлей в пакете' },
-      { value: '1–2', label: 'бармена на площадке' },
-      { value: 'до 6 часов', label: 'работы на мероприятии' }
+      {
+        value: 'от ' + fmt(barPackagesData[0].price) + ' ₽', label: 'бюджет мероприятия',
+        ctaDisplay: 'flex', ctaText: 'Нужно дешевле? Оставить заявку', ctaHref: '#contact',
+        ctaOnClick: () => this.setState({ direction: 'Барный кейтеринг' })
+      },
+      Object.assign({ value: 'от 100', label: 'коктейлей' }, noCta),
+      Object.assign({ value: '1–5', label: 'барменов на площадке' }, noCta),
+      Object.assign({ value: 'от 2 часов', label: 'работы на мероприятии' }, noCta)
     ];
 
     return {
