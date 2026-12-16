@@ -205,8 +205,6 @@
       .a-head { padding:14px 20px !important; }
       .a-nav { display:none !important; }
       .a-gal, .a-stats, .a-scen { grid-template-columns:minmax(0,1fr) !important; }
-      .a-bar-gal { grid-template-columns:minmax(0,1fr) !important; }
-      .a-bar-gal > div { grid-column:1/-1 !important; }
       .a-bar-pkg-head { display:none !important; }
       .a-bar-pkg-row { grid-template-columns:1fr !important; gap:4px !important; }
       .a-row { flex-direction:column !important; align-items:flex-start !important; gap:14px !important; }
@@ -310,30 +308,17 @@
       </div>
       <p style="font-size:17px;line-height:1.6;color:var(--muted);font-weight:300;max-width:44ch;margin:0">Выездной бар с профессиональными барменами и авторской коктейльной картой — дополняем кальянный кейтеринг или работаем отдельно.</p>
     </div>
-    <div class="a-split" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
-      <div class="a-dir" style="background:var(--panel);color:var(--ink);border-radius:6px;padding:44px 40px 48px 40px;display:flex;flex-direction:column;gap:20px">
-        <div style="font-family:'Spectral',serif;font-size:28px;line-height:1.14;font-weight:400">Что входит</div>
-        <div style="display:flex;flex-direction:column;margin-top:6px">
-          <sc-for list="{{ barItems }}" as="it" hint-placeholder-count="5">
-            <div style="display:flex;align-items:baseline;gap:16px;padding:14px 0;border-top:1px solid var(--line)">
-              <span style="font-size:13px;color:var(--accent);flex:0 0 auto;font-variant-numeric:tabular-nums">{{ it.n }}</span>
-              <span style="font-size:17px;line-height:1.5">{{ it.t }}</span>
-            </div>
-          </sc-for>
-        </div>
-        <a href="#contact" style="margin-top:12px;display:inline-flex;align-items:center;min-height:52px;background:var(--ink);color:var(--bg);padding:0 32px;border-radius:999px;font-size:15px;font-weight:500;width:fit-content;transition:background .2s,color .2s" style-hover="background:var(--accent);color:var(--on-accent)">Оставить заявку</a>
+    <div class="a-dir" style="background:var(--panel);color:var(--ink);border-radius:6px;padding:44px 40px 48px 40px;display:flex;flex-direction:column;gap:20px;max-width:560px">
+      <div style="font-family:'Spectral',serif;font-size:28px;line-height:1.14;font-weight:400">Что входит</div>
+      <div style="display:flex;flex-direction:column;margin-top:6px">
+        <sc-for list="{{ barItems }}" as="it" hint-placeholder-count="5">
+          <div style="display:flex;align-items:baseline;gap:16px;padding:14px 0;border-top:1px solid var(--line)">
+            <span style="font-size:13px;color:var(--accent);flex:0 0 auto;font-variant-numeric:tabular-nums">{{ it.n }}</span>
+            <span style="font-size:17px;line-height:1.5">{{ it.t }}</span>
+          </div>
+        </sc-for>
       </div>
-      <div class="a-bar-gal" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px">
-        <div style="grid-column:1/3;height:220px;overflow:hidden;border-radius:6px;background:var(--panel)">
-          <image-slot id="a-bar-1" shape="rect" placeholder="Фото барной стойки" style="width:100%;height:100%;display:block"></image-slot>
-        </div>
-        <div style="height:180px;overflow:hidden;border-radius:6px;background:var(--panel)">
-          <image-slot id="a-bar-2" shape="rect" placeholder="Фото бармена" style="width:100%;height:100%;display:block"></image-slot>
-        </div>
-        <div style="height:180px;overflow:hidden;border-radius:6px;background:var(--panel)">
-          <image-slot id="a-bar-3" shape="rect" placeholder="Фото коктейлей" style="width:100%;height:100%;display:block"></image-slot>
-        </div>
-      </div>
+      <a href="#contact" style="margin-top:12px;display:inline-flex;align-items:center;min-height:52px;background:var(--ink);color:var(--bg);padding:0 32px;border-radius:999px;font-size:15px;font-weight:500;width:fit-content;transition:background .2s,color .2s" style-hover="background:var(--accent);color:var(--on-accent)">Оставить заявку</a>
     </div>
 
     <div style="margin-top:56px">
