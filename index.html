@@ -341,10 +341,10 @@
         <div style="font-family:'Spectral',serif;font-size:28px;line-height:1.14;font-weight:400">Преимущества</div>
         <div style="display:flex;flex-direction:column;margin-top:6px">
           <sc-for list="{{ barFacts }}" as="f" hint-placeholder-count="4">
-            <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;padding:16px 0;border-top:1px solid rgba(255,255,255,0.18)">
-              <span style="font-family:'Spectral',serif;font-size:22px;line-height:1.2;flex:0 0 auto">{{ f.value }}</span>
-              <span style="font-size:15px;color:var(--accent-soft)">{{ f.label }}</span>
-              <a href="{{ f.ctaHref }}" onClick="{{ f.ctaOnClick }}" style="display:{{ f.ctaDisplay }};font-size:13px;color:var(--bg);text-decoration:underline;text-underline-offset:3px;width:100%" style-hover="color:var(--accent-soft)">{{ f.ctaText }}</a>
+            <div style="padding:16px 0;border-top:1px solid rgba(255,255,255,0.18)">
+              <div style="font-size:13px;letter-spacing:0.04em;color:var(--accent-soft);margin-bottom:6px">{{ f.label }}</div>
+              <div style="font-family:'Spectral',serif;font-size:22px;line-height:1.2">{{ f.value }}</div>
+              <a href="{{ f.ctaHref }}" onClick="{{ f.ctaOnClick }}" style="display:{{ f.ctaDisplay }};margin-top:8px;font-size:13px;color:var(--bg);text-decoration:underline;text-underline-offset:3px;width:fit-content" style-hover="color:var(--accent-soft)">{{ f.ctaText }}</a>
             </div>
           </sc-for>
         </div>
