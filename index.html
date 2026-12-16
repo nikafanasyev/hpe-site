@@ -337,13 +337,14 @@
         </div>
         <a href="#contact" style="margin-top:12px;display:inline-flex;align-items:center;min-height:52px;background:var(--ink);color:var(--bg);padding:0 32px;border-radius:999px;font-size:15px;font-weight:500;width:fit-content;transition:background .2s,color .2s" style-hover="background:var(--accent);color:var(--on-accent)">Оставить заявку</a>
       </div>
-      <div style="background:var(--ink);color:var(--bg);border-radius:6px;padding:44px 40px 48px 40px;display:flex;flex-direction:column;justify-content:center">
-        <div class="a-bar-facts" style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(255,255,255,0.18)">
+      <div style="background:var(--ink);color:var(--bg);border-radius:6px;padding:44px 40px 48px 40px;display:flex;flex-direction:column;gap:20px">
+        <div style="font-family:'Spectral',serif;font-size:28px;line-height:1.14;font-weight:400">Преимущества</div>
+        <div style="display:flex;flex-direction:column;margin-top:6px">
           <sc-for list="{{ barFacts }}" as="f" hint-placeholder-count="4">
-            <div style="padding:26px 24px 26px 0;display:flex;flex-direction:column;gap:6px">
-              <div style="font-family:'Spectral',serif;font-size:32px;line-height:1.1;font-weight:400">{{ f.value }}</div>
-              <div style="font-size:13px;line-height:1.4;color:var(--accent-soft)">{{ f.label }}</div>
-              <a href="{{ f.ctaHref }}" onClick="{{ f.ctaOnClick }}" style="display:{{ f.ctaDisplay }};margin-top:6px;font-size:13px;line-height:1.4;color:var(--bg);text-decoration:underline;text-underline-offset:3px;width:fit-content" style-hover="color:var(--accent-soft)">{{ f.ctaText }}</a>
+            <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;padding:16px 0;border-top:1px solid rgba(255,255,255,0.18)">
+              <span style="font-family:'Spectral',serif;font-size:22px;line-height:1.2;flex:0 0 auto">{{ f.value }}</span>
+              <span style="font-size:15px;color:var(--accent-soft)">{{ f.label }}</span>
+              <a href="{{ f.ctaHref }}" onClick="{{ f.ctaOnClick }}" style="display:{{ f.ctaDisplay }};font-size:13px;color:var(--bg);text-decoration:underline;text-underline-offset:3px;width:100%" style-hover="color:var(--accent-soft)">{{ f.ctaText }}</a>
             </div>
           </sc-for>
         </div>
